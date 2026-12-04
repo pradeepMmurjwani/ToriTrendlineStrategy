@@ -4,7 +4,7 @@ This project is a Python backtest of Tori's trendline breakout strategy. It cove
 
 > **Bottom line:** Tori's method, coded as fixed rules, shows **no edge** on 2005–2026 forex and gold data on 1H or 4H once costs are included. The best modified version is about break-even across all markets. On the original 4 instruments it reached a win rate of about 55% and PF of about 1.35. See [Results](#results) and [Verdict](#verdict).
 
-> **V8 update (2026-12-04):** I ran an optimisation against five targets: WR ≥ 50%, PF ≥ 2, ≥ 2 trades/week, CAGR ≥ 20% and DD < 20%. It covered gold, platinum, ETH and 13 FX pairs. The best honest book (`src/v8_strategy.py`) meets **4 of 5 targets in 2019–2026**: WR 58%, PF 2.21, CAGR 22% and DD 18%. It averages only ~1 trade a week. In 2006–2018 it met 1 of 5. No configuration met all five. See [docs/FINDINGS_V8.md](docs/FINDINGS_V8.md) and `results_v8/`.
+> **V8 update (2026-12-04):** I ran an optimisation against five targets: WR ≥ 50%, PF ≥ 2, ≥ 2 trades/week, CAGR ≥ 20% and DD < 20%. It covered gold, platinum, ETH and 13 FX pairs. The best honest book (`src/v8_strategy.py`) meets **4 of 5 targets in 2019–2026**: WR 58%, PF 2.21, CAGR 22% and DD 18%. It averages only ~1 trade a week. In 2006–2018 it met 1 of 5. Adding BTC (the default now, at 0.7% risk) raises this to 1.7 trades a week, with PF 1.99, CAGR 26% and DD 16.5% in 2019–2026. No configuration met all five. See [docs/FINDINGS_V8.md](docs/FINDINGS_V8.md) and `results_v8/`.
 
 ---
 

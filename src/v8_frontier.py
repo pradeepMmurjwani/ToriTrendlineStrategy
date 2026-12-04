@@ -15,6 +15,8 @@ VARIANTS = [
      ("1H", "2H", "4H", "8H"), (2, 3, 5), (0, 1), 2.0, 0.01, 10, 3),
     ("RECOMMENDED (IS-selected markets + XPT/ETH), gated", V.RECOMMENDED, ("2H", "4H", "8H"), (3, 5), (0,), 2.0, 0.01, 8, 99),
     ("RECOMMENDED (IS-selected markets + XPT/ETH), gated", V.RECOMMENDED, ("2H", "4H", "8H"), (3, 5), (0,), 2.0, 0.008, 8, 99),
+    ("RECOMMENDED + BTC, gated", V.RECOMMENDED + ["btcusd"], ("2H", "4H", "8H"), (3, 5), (0,), 2.0, 0.007, 8, 99),
+    ("RECOMMENDED + BTC, gated", V.RECOMMENDED + ["btcusd"], ("2H", "4H", "8H"), (3, 5), (0,), 2.0, 0.01, 8, 99),
 ]
 
 

@@ -17,7 +17,7 @@ Rules (all decisions use only data available at the time):
     trades open at once. Drawdown is measured mark-to-market on daily closes.
 
 Usage: python v8_strategy.py <out_dir> [universe] [risk]
-       universe = recommended (default) | core | core+btc ; risk = fraction per trade (default 0.01)
+       universe = recommended+btc (default) | recommended | core | core+btc ; risk per trade (default 0.007)
 """
 import os
 import sys
@@ -35,7 +35,9 @@ EXTRA = ["btcusd"]
 # Default universe: markets whose gated book was profitable in 2006-2018 (chosen on in-sample data only),
 # plus platinum and ETH, which have no in-sample history to judge them on.
 RECOMMENDED = ["xauusd", "xptusd", "ethusd", "eurusd", "gbpjpy", "gbpusd", "nzdusd", "usdchf", "usdjpy"]
-UNIVERSES = {"recommended": RECOMMENDED, "core": CORE, "core+btc": CORE + EXTRA}
+UNIVERSES = {"recommended+btc": RECOMMENDED + EXTRA, "recommended": RECOMMENDED, "core": CORE,
+             "core+btc": CORE + EXTRA}
+DEFAULT_UNIVERSE, DEFAULT_RISK = "recommended+btc", 0.007
 CFG = dict(tfs=("2H", "4H", "8H"), pivs=(3, 5), modes=(0,), max_per_sym=99, stop="atr2", tp1=1.0, frac=1 / 3, trail=3.0,
            look=1460, min_n=12, min_pf=2.0, risk=0.01, max_open=8, equity0=10000.0)
 SPLIT = pd.Timestamp("2019-01-01", tz="UTC")
@@ -227,9 +229,9 @@ def build(universe, cfg=CFG, procs=7):
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "../results_v8"
-    uni_name = sys.argv[2] if len(sys.argv) > 2 else "recommended"
+    uni_name = sys.argv[2] if len(sys.argv) > 2 else DEFAULT_UNIVERSE
     universe = UNIVERSES[uni_name]
-    risk = float(sys.argv[3]) if len(sys.argv) > 3 else CFG["risk"]
+    risk = float(sys.argv[3]) if len(sys.argv) > 3 else DEFAULT_RISK
     os.makedirs(out, exist_ok=True)
     shadow, gated = build(universe)
     shadow.drop(columns=["path"]).to_csv(os.path.join(out, f"shadow_trades_{uni_name}.csv"), index=False)

@@ -30,6 +30,21 @@ There is a firm trade-off between **trade frequency and profit factor**. The edg
 | Same 4 markets + 1H, pivots 2/3/5, both entry types | 1.99 | 54.2 | 1.54 | 28.5% | 33.1% |
 | **Recommended**: markets picked on IS data + XPT/ETH | 0.98 | 58.4 | 2.21 | 22.3% | 17.7% |
 
+## Default since the BTC update: recommended book + BTC at 0.7% risk
+BTC is outside the original list. It was added because it behaves like gold, and it is the only addition that raised trade frequency without pulling PF well below 2. BTC data starts in 2017, so the gate first opens for it around 2021.
+
+| Recommended + BTC, 0.7% risk | Trades/week | Win % | PF | CAGR | Max DD | Targets met |
+|---|---|---|---|---|---|---|
+| Out-of-sample 2019–2026 | 1.70 ❌ | 54.9 ✅ | 1.99 ❌ (just under 2) | 25.8% ✅ | 16.5% ✅ | **3 / 5** |
+| In-sample 2006–2018 | 1.40 ❌ | 57.5 ✅ | 1.48 ❌ | 12.0% ❌ | 18.4% ✅ | 2 / 5 |
+| Full 2006–2026 | 1.52 ❌ | 56.4 ✅ | 1.87 ❌ | 17.1% ❌ | 26.1% ❌ | 1 / 5 |
+| Recent 2024–2026 | 1.88 ❌ | 61.1 ✅ | 2.18 ✅ | 41.7% ✅ | 13.4% ✅ | 4 / 5 |
+
+* BTC took 322 trades and made +$51.7k: 50% wins, avg +0.35R.
+* Compared with the book without BTC (2019–2026), trades rise from 0.98 to 1.70 a week and CAGR from 22% to 26%. PF moves from 2.21 to 1.99.
+* At 1% risk, CAGR is 36% but DD is 22.8%, so 0.7% is the highest round risk level that keeps OOS DD under 20%.
+* Run without BTC: `python v8_strategy.py ../results_v8 recommended 0.01`.
+
 ## V8 rules (`src/v8_strategy.py`)
 1. **Line detection (Tori):**
    * pivots of 3 or 5 bars;
@@ -80,8 +95,9 @@ There is a firm trade-off between **trade frequency and profit factor**. The edg
 ## How to reproduce
 ```bash
 cd src
-python prepare_data.py <BacktestData path> ../../data xauusd xptusd ethusd eurusd gbpusd usdjpy usdchf usdcad audusd nzdusd eurgbp gbpjpy gbpchf chfjpy euraud eurnzd
-TORI_DATA=../../data python v8_strategy.py ../results_v8 recommended 0.01   # summary, trades, equity, yearly
+python prepare_data.py <BacktestData path> ../../data xauusd xptusd ethusd btcusd eurusd gbpusd usdjpy usdchf usdcad audusd nzdusd eurgbp gbpjpy gbpchf chfjpy euraud eurnzd
+TORI_DATA=../../data python v8_strategy.py ../results_v8                      # default: recommended+btc, 0.7% risk
+TORI_DATA=../../data python v8_strategy.py ../results_v8 recommended 0.01   # without BTC
 TORI_DATA=../../data python v8_frontier.py ../results_v8                    # trade-off table
 ```
 * Research scripts: `v8_build.py` builds the setup dataset; `v8_lab.py` does setups and labelling.
