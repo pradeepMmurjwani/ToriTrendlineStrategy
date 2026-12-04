@@ -1,0 +1,25 @@
+Variant,Risk,Label,Start,End,Trades,PerWeek,WinPct,PF,CAGR,MaxDD,Final,Targets met
+"All 16 markets, no gate",1.0%,Full,2006-01-26,2026-12-03,9558,8.78,49.7,0.99,-5.7,96.3,2929.0,1
+"All 16 markets, no gate",1.0%,In-sample 2006-2018,2006-01-26,2019-01-01,5611,8.32,51.1,1.04,11.0,77.8,38221.0,2
+"All 16 markets, no gate",1.0%,Out-of-sample 2019-2026,2019-01-02,2026-12-03,3947,9.55,47.8,0.87,-27.8,93.9,754.0,1
+"All 16 markets, gated",1.0%,Full,2006-07-03,2026-12-01,1603,1.5,55.4,1.7,16.6,29.9,228362.0,1
+"All 16 markets, gated",1.0%,In-sample 2006-2018,2006-07-03,2019-01-01,1117,1.71,54.5,1.28,12.9,29.8,45544.0,1
+"All 16 markets, gated",1.0%,Out-of-sample 2019-2026,2019-01-17,2026-12-01,486,1.18,57.4,1.98,23.2,21.4,50959.0,2
+"All 16 markets, gated",0.6%,Full,2006-07-03,2026-12-01,1603,1.5,55.4,1.63,10.3,19.3,73963.0,2
+"All 16 markets, gated",0.6%,In-sample 2006-2018,2006-07-03,2019-01-01,1117,1.71,54.5,1.31,8.1,19.2,26404.0,2
+"All 16 markets, gated",0.6%,Out-of-sample 2019-2026,2019-01-17,2026-12-01,486,1.18,57.4,1.98,14.2,13.5,28287.0,2
+"Gold+Platinum+ETH, gated",1.0%,Full,2007-11-22,2026-12-01,595,0.6,59.8,2.61,15.5,15.1,155640.0,3
+"Gold+Platinum+ETH, gated",1.0%,In-sample 2006-2018,2007-11-22,2019-01-01,337,0.58,59.3,1.85,11.5,12.4,33646.0,2
+"Gold+Platinum+ETH, gated",1.0%,Out-of-sample 2019-2026,2019-01-17,2026-12-01,258,0.63,60.5,2.95,21.7,13.1,46258.0,4
+"Gold+Platinum+ETH+USDJPY, gated",1.0%,Full,2007-11-22,2026-12-01,841,0.85,60.2,2.28,17.9,22.4,229534.0,2
+"Gold+Platinum+ETH+USDJPY, gated",1.0%,In-sample 2006-2018,2007-11-22,2019-01-01,482,0.83,59.8,1.69,13.9,12.6,42376.0,2
+"Gold+Platinum+ETH+USDJPY, gated",1.0%,Out-of-sample 2019-2026,2019-01-17,2026-12-01,359,0.87,60.7,2.51,24.1,14.6,54166.0,4
+"Gold+Platinum+ETH+USDJPY, 1H-8H, piv2/3/5, both entries, gated",1.0%,Full,2006-04-05,2026-12-04,1705,1.58,54.8,1.53,21.2,33.1,531897.0,2
+"Gold+Platinum+ETH+USDJPY, 1H-8H, piv2/3/5, both entries, gated",1.0%,In-sample 2006-2018,2006-04-05,2019-01-01,887,1.33,55.4,1.44,16.9,21.4,73337.0,1
+"Gold+Platinum+ETH+USDJPY, 1H-8H, piv2/3/5, both entries, gated",1.0%,Out-of-sample 2019-2026,2019-01-11,2026-12-04,818,1.99,54.2,1.54,28.5,33.1,72528.0,2
+"RECOMMENDED (IS-selected markets + XPT/ETH), gated",1.0%,Full,2006-12-14,2026-12-01,1257,1.21,58.0,1.96,19.0,27.5,322204.0,1
+"RECOMMENDED (IS-selected markets + XPT/ETH), gated",1.0%,In-sample 2006-2018,2006-12-14,2019-01-01,853,1.36,57.8,1.5,17.2,25.1,66999.0,1
+"RECOMMENDED (IS-selected markets + XPT/ETH), gated",1.0%,Out-of-sample 2019-2026,2019-01-17,2026-12-01,404,0.98,58.4,2.21,22.3,17.7,48091.0,4
+"RECOMMENDED (IS-selected markets + XPT/ETH), gated",0.8%,Full,2006-12-14,2026-12-01,1257,1.21,58.0,1.92,15.3,22.8,172196.0,1
+"RECOMMENDED (IS-selected markets + XPT/ETH), gated",0.8%,In-sample 2006-2018,2006-12-14,2019-01-01,853,1.36,57.8,1.52,13.8,20.7,47308.0,1
+"RECOMMENDED (IS-selected markets + XPT/ETH), gated",0.8%,Out-of-sample 2019-2026,2019-01-17,2026-12-01,404,0.98,58.4,2.19,18.0,14.4,36399.0,3

@@ -1,4 +1,4 @@
-"""Resample 1-minute BID CSVs (BacktestData repo) into 1H / 4H / 1D OHLC parquet files.
+"""Resample 1-minute BID CSVs (BacktestData repo) into 1H / 2H / 4H / 8H / 1D OHLC parquet files.
 
 Usage: python prepare_data.py <data_root> <out_dir> [symbols...]
 Bars are UTC-aligned. Empty periods (weekends/holidays) are dropped.
@@ -6,7 +6,7 @@ Bars are UTC-aligned. Empty periods (weekends/holidays) are dropped.
 import sys, glob, os
 import pandas as pd
 
-RULES = {"1H": "1h", "4H": "4h", "1D": "1D"}
+RULES = {"1H": "1h", "2H": "2h", "4H": "4h", "8H": "8h", "1D": "1D"}
 
 
 def load_symbol(root, sym):
@@ -39,7 +39,7 @@ def main():
             r.to_parquet(os.path.join(out, f"{s}_{tf}.parquet"))
         # gap report: missing calendar days on weekdays
         days = m1["close"].resample("1D").count()
-        wk = days[days.index.dayofweek < 5]
+        wk = days[days.index.day_of_week < 5]
         gaps = wk[wk == 0]
         with open(os.path.join(out, f"{s}_gaps.txt"), "w") as fh:
             fh.write(f"first={m1.index[0]} last={m1.index[-1]} rows={len(m1)}\n")

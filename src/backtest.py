@@ -20,13 +20,23 @@ SPECS = {
     "eurgbp": dict(spread=0.00012, slip=0.00002, quote="GBP"),
     "gbpchf": dict(spread=0.00025, slip=0.00005, quote="CHF"),
     "chfjpy": dict(spread=0.025, slip=0.005, quote="JPY"),
+    "euraud": dict(spread=0.00025, slip=0.00005, quote="AUD"),
+    "eurnzd": dict(spread=0.00035, slip=0.00007, quote="NZD"),
+    # relative costs (fraction of price) for instruments whose price level changed a lot
+    "ethusd": dict(spread=0.0, slip=0.0, rel_spread=0.0006, rel_slip=0.0002, quote="USD"),
+    "xptusd": dict(spread=0.0, slip=0.0, rel_spread=0.0015, rel_slip=0.0003, quote="USD"),
+    "xagusd": dict(spread=0.0, slip=0.0, rel_spread=0.0008, rel_slip=0.0002, quote="USD"),
+    "btcusd": dict(spread=0.0, slip=0.0, rel_spread=0.0005, rel_slip=0.0002, quote="USD"),
 }
+# gold: 0.30 at ~$3000 -> 1bp relative (more realistic than a fixed 0.30 when gold was $500)
+SPECS["xauusd"].update(spread=0.15, slip=0.03, rel_spread=0.00005, rel_slip=0.00001)  # 0.35 at $4000
 # quote-currency -> USD conversion: (pair, invert)
-CONV = {"JPY": ("usdjpy", True), "CHF": ("usdchf", True), "CAD": ("usdcad", True), "GBP": ("gbpusd", False)}
+CONV = {"JPY": ("usdjpy", True), "CHF": ("usdchf", True), "CAD": ("usdcad", True), "GBP": ("gbpusd", False),
+        "AUD": ("audusd", False), "NZD": ("nzdusd", False)}
 COMM_RATE = 0.000035  # $3.50 per $100k notional per side ($7 round turn)
 
 HTF_OF = {"1H": ["4H", "1D"], "4H": ["1D", "1W"]}
-TF_HOURS = {"1H": 1, "4H": 4, "1D": 24, "1W": 168}
+TF_HOURS = {"1H": 1, "2H": 2, "4H": 4, "8H": 8, "12H": 12, "1D": 24, "1W": 168}
 
 DEFAULT = dict(
     mode=1, wait=12, tol=0.22, min_touch=3, K=12, min_span=5, brk_atr=0.0,
@@ -61,6 +71,15 @@ def conv_series(sym, tf, df):
     pair, inv = CONV[q]
     x = load(pair, tf)["close"].reindex(df.index).ffill().bfill().values
     return 1.0 / x if inv else x
+
+
+def cost_arrays(sym, df):
+    """Per-bar spread and slippage in price units (absolute, or relative to price)."""
+    sp = SPECS[sym]
+    c = df["close"].values.astype(np.float64)
+    spr = np.full(len(c), sp["spread"]) + sp.get("rel_spread", 0.0) * c
+    slp = np.full(len(c), sp["slip"]) + sp.get("rel_slip", 0.0) * c
+    return spr, slp
 
 
 def _arrays(df, p):
