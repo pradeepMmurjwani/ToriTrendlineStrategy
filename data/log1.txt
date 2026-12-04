@@ -1,0 +1,15 @@
+xauusd 2006-01-01 23:01:00+00:00 2026-12-03 23:58:00+00:00 7418702
+/Users/1677723/Documents/Personal/I&S/ToriTrendlineStrategy/.claude/worktrees/tori-trendline-strategy-optimize-c7ac85/src/prepare_data.py:42: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  wk = days[days.index.dayofweek < 5]
+ethusd 2017-08-17 04:00:00+00:00 2026-12-03 23:59:00+00:00 4542839
+/Users/1677723/Documents/Personal/I&S/ToriTrendlineStrategy/.claude/worktrees/tori-trendline-strategy-optimize-c7ac85/src/prepare_data.py:42: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  wk = days[days.index.dayofweek < 5]
+xptusd 2021-11-01 00:00:00+00:00 2026-12-03 23:59:00+00:00 1784801
+/Users/1677723/Documents/Personal/I&S/ToriTrendlineStrategy/.claude/worktrees/tori-trendline-strategy-optimize-c7ac85/src/prepare_data.py:42: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  wk = days[days.index.dayofweek < 5]
+eurusd 2006-01-01 22:00:00+00:00 2026-12-03 23:59:00+00:00 7815272
+/Users/1677723/Documents/Personal/I&S/ToriTrendlineStrategy/.claude/worktrees/tori-trendline-strategy-optimize-c7ac85/src/prepare_data.py:42: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  wk = days[days.index.dayofweek < 5]
+gbpusd 2006-01-01 22:00:00+00:00 2026-12-03 23:59:00+00:00 7818293
+/Users/1677723/Documents/Personal/I&S/ToriTrendlineStrategy/.claude/worktrees/tori-trendline-strategy-optimize-c7ac85/src/prepare_data.py:42: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  wk = days[days.index.dayofweek < 5]

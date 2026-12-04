@@ -1,0 +1,2 @@
+first=2021-11-01 00:00:00+00:00 last=2026-12-03 23:59:00+00:00 rows=1784801
+weekday_days_without_data=5

@@ -1,0 +1,2 @@
+first=2006-01-01 22:00:00+00:00 last=2026-12-03 23:59:00+00:00 rows=7810405
+weekday_days_without_data=2
