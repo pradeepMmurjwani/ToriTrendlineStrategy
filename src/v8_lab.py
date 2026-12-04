@@ -47,12 +47,15 @@ def setups(sym, tf, piv=5, min_touch=3, tol=0.22, mode=0, wait=12, K=12, min_spa
     spr, slp = cost_arrays(sym, df)
     s = gen_signals(o, h, l, c, atr, pl, ph, piv, mode, wait, tol, min_touch, K, min_span, 0.0, sl_buf, True,
                     float(np.median(spr)), 210, len(c), 3)
-    bar, d, sl, brk, tch, span = s[:6]
+    bar, d, sl, brk, tch, span, slope = s[:7]
+    lia, ly0, llast = s[12], s[13], s[14]
     ok = bar + 1 < len(c)
     bar, d, sl, brk, tch, span = bar[ok], d[ok], sl[ok], brk[ok], tch[ok], span[ok]
+    slope, lia, ly0, llast = slope[ok], lia[ok], ly0[ok], llast[ok]
     F = bar_feats(sym, tf).iloc[bar].reset_index(drop=True)
     X = pd.DataFrame(dict(sym=sym, tf=tf, bar=bar, dir=d, swing_sl=sl, touches=tch, span=span, wait=bar - brk,
-                          time=df.index[bar]))
+                          time=df.index[bar], brk_bar=brk, line_ia=lia, line_y0=ly0, line_slope=slope,
+                          line_last=llast))
     X = pd.concat([X, F], axis=1)
     for k in ("d", "w", "d_fast"):
         X["al_" + k] = (np.sign(X[k]) * X.dir * (X[k].abs() >= 2)).fillna(0)

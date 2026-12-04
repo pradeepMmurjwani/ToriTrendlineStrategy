@@ -14,6 +14,7 @@ def gen_signals(o, h, l, c, atr, piv_lo, piv_hi, R, mode, wait, tol, min_touch, 
     s_brk = np.zeros(M, np.int64); s_touch = np.zeros(M, np.int64); s_span = np.zeros(M, np.int64)
     s_slope = np.zeros(M); s_sfok = np.zeros(M, np.bool_); s_sfia = np.zeros(M, np.int64)
     s_sfy0 = np.zeros(M); s_sfsl = np.zeros(M); s_sfib = np.zeros(M, np.int64)
+    s_lia = np.zeros(M, np.int64); s_ly0 = np.zeros(M); s_llast = np.zeros(M, np.int64)
     ns = 0
     yl = l; yh = -h; cl = c; ch = -c
     nlo = 0; nhi = 0
@@ -95,9 +96,10 @@ def gen_signals(o, h, l, c, atr, piv_lo, piv_hi, R, mode, wait, tol, min_touch, 
             s_bar[ns] = s; s_dir[ns] = d; s_sl[ns] = slv; s_brk[ns] = st_brk[side]; s_touch[ns] = st_t[side]
             s_span[ns] = st_last[side] - st_ia[side]; s_slope[ns] = st_sl[side]
             s_sfok[ns] = sok; s_sfia[ns] = sia; s_sfy0[ns] = yy[sia]; s_sfsl[ns] = sslope; s_sfib[ns] = sib
+            s_lia[ns] = st_ia[side]; s_ly0[ns] = st_y0[side]; s_llast[ns] = st_last[side]
             ns += 1
     return (s_bar[:ns], s_dir[:ns], s_sl[:ns], s_brk[:ns], s_touch[:ns], s_span[:ns], s_slope[:ns],
-            s_sfok[:ns], s_sfia[:ns], s_sfy0[:ns], s_sfsl[:ns], s_sfib[:ns])
+            s_sfok[:ns], s_sfia[:ns], s_sfy0[:ns], s_sfsl[:ns], s_sfib[:ns], s_lia[:ns], s_ly0[:ns], s_llast[:ns])
 
 
 @njit(cache=True)
