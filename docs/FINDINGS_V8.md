@@ -62,7 +62,7 @@ BTC is outside the original list. It was added because it behaves like gold, and
 9. **Market selection:**
    * markets whose gated book made money in 2006–2018: XAUUSD, USDJPY, EURUSD, NZDUSD, GBPJPY, GBPUSD and USDCHF;
    * plus XPTUSD and ETHUSD, which have no in-sample history to judge.
-   * Platinum's gate never opened, so it took **0 trades**.
+   * Platinum's gate never opened: its best trailing PF was 1.6. It took **0 trades**.
 
 ## What was learned
 * **The trendline signal has no edge on its own.**
@@ -80,7 +80,8 @@ BTC is outside the original list. It was added because it behaves like gold, and
 * **Platinum:**
   * on 4H it mostly lost money: PF 0.3–1.1 across settings;
   * on 1D it was positive but had too few trades to trust.
-  * Its 5 years of data are too short for the 4-year gate, so it never trades.
+  * The gate never opened for it, so it took 0 trades. Its streams did build up enough trades to be judged (13–74). The best trailing PF any stream reached was 1.6, which is below the 2.0 bar.
+  * Under the V8 rules without the gate, it made 253 trades from 2021 to 2026: 48% wins, PF 0.67, −44R. Every year after 2021 lost money.
 * **ETH:**
   * the 1D breakout makes money (PF 2–3, 10–30 trades);
   * 1H/2H are weaker (PF 1.1–1.3);
