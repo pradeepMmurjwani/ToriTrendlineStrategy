@@ -1,0 +1,39 @@
+{
+ "verdict_short": "FundingPips: not suitable. This is the best modified version, and its profit factor is only about 1.15 after costs. The best choice for FundingPips so far is the [combo portfolio](https://github.com/pradeepMmurjwani/EMACrossoverPDHPDLBasedStrategy/tree/main/combo_portfolio): in the same test at 0.5 – 0.75% risk it passed every time, typically in 11 – 14 months.",
+ "intro": "Every trade was recalculated with the costs of two brokers, Exness and FundingPips. **This section replaces the older cost assumptions.** The other tables in this README still use the costs written next to them.",
+ "cost_rows": [
+  "| GBPJPY | 2.2 pips (est.) | $10 per lot = 1.6 pips | 1.0 pips (est.) | 2.6 pips |",
+  "| CHFJPY | 2.5 pips (est.) | $10 per lot = 1.6 pips | 1.0 pips (est.) | 2.6 pips |",
+  "| GBPCHF | 2.5 pips (est.) | $10 per lot = 0.9 pips | 1.0 pips (est.) | 1.9 pips |",
+  "| USDJPY | 1.1 pips (est.) | $10 per lot = 1.6 pips | 0.3 pips (est.) | 1.9 pips |",
+  "| EURGBP | 1.2 pips (est.) | $10 per lot = 0.8 pips | 0.4 pips (est.) | 1.2 pips |",
+  "| USDCAD | 1.6 pips (est.) | $10 per lot = 1.4 pips | 0.4 pips (est.) | 1.8 pips |",
+  "| USDCHF | 1.3 pips (est.) | $10 per lot = 0.9 pips | 0.4 pips (est.) | 1.3 pips |",
+  "| NZDUSD | 1.4 pips (est.) | $10 per lot = 1.0 pips | 0.5 pips (est.) | 1.5 pips |",
+  "| Gold (XAUUSD) | $0.35 | $10 per lot = $0.10 | $0.15 (est.) | $0.25 |",
+  "| EURUSD | 0.8 pips | $10 per lot = 1.0 pips | 0.2 pips (est.) | 1.2 pips |",
+  "| AUDUSD | 1.2 pips (est.) | $10 per lot = 1.0 pips | 0.3 pips (est.) | 1.3 pips |",
+  "| GBPUSD | 1.1 pips (est.) | $10 per lot = 1.0 pips | 0.4 pips (est.) | 1.4 pips |"
+ ],
+ "cost_notes": [
+  "* **FundingPips:** 2 Step Flex with the swing and swap-free add-ons: $10 per lot for forex and metals, 0.04% for crypto, nothing for indices. It publishes no average spread, so the spreads are estimates.",
+  "* **Exness Standard:** no commission. The gold figure is the top of the typical $0.20 – $0.35 range. Rows marked *est.* are estimates; compare them with the live spread in MT5.",
+  "* **Not included:** slippage and Exness swap. The forex commission is converted at the exchange rate of each trade date; the table shows today's value."
+ ],
+ "accounts": [
+  {
+   "title": "MOD-B trend + scale-out, 1H, 12 markets",
+   "file_suffix": "",
+   "start": "2005-01-01",
+   "end": "2026-10-30",
+   "last_data": "30 Oct",
+   "risk_pct": 1.0,
+   "cut_risk_after_4pct_drawdown": false,
+   "max_open_risk_units": 0,
+   "max_per_symbol": 99,
+   "show_half_edge": false,
+   "small_account_note": true,
+   "verdict": "No. At 1% risk 23% failed and it typically took about 44 months, and the profit factor is only about 1.15."
+  }
+ ]
+}
