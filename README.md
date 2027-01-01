@@ -1,13 +1,13 @@
 # Tori Three-Touchpoint Trendline Strategy — Python backtest (V7)
 
 <!-- broker-top:start (written by broker_costs/report.py) -->
-> **With real broker costs (updated 24 Dec 2026).** Full tables, a profit or loss bar chart for every year, and the FundingPips test: [Real broker costs](#real-broker-costs-exness-standard-and-fundingpips).
+> **With real broker costs (updated 1 Jan 2027).** Full tables and a profit or loss bar chart for every year: [Real broker costs](#real-broker-costs-exness-standard).
 >
-> | Account | Risk per trade | Win % (Exness) | PF (Exness) | Score (Exness) | CAGR | Max drawdown | Trades per week | Score (FundingPips) |
-> |---|---|---|---|---|---|---|---|---|
-> | MOD-B trend + scale-out, 1H, 12 markets | 1% | 51.4% | 1.15 | 🔴 59.0 | 5.0% | −20.6% | 1.48 | 🔴 59.0 |
+> | Account | Risk per trade | Win % (Exness) | PF (Exness) | Score (Exness) | CAGR | Max drawdown | Trades per week |
+> |---|---|---|---|---|---|---|---|
+> | MOD-B trend + scale-out, 1H, 12 markets | 1% | 51.4% | 1.15 | 🔴 59.0 | 5.0% | −20.6% | 1.48 |
 >
-> FundingPips: not suitable. This is the best modified version, and its profit factor is only about 1.15 after costs. The best choice for FundingPips so far is the [combo portfolio](https://github.com/pradeepMmurjwani/EMACrossoverPDHPDLBasedStrategy/tree/main/combo_portfolio): in the same test at 0.5 – 0.75% risk it passed every time, typically in 11 – 14 months.
+> Not suitable. This is the best modified version, and its profit factor is only about 1.15 after costs.
 <!-- broker-top:end -->
 
 This project is a Python backtest of Tori's trendline breakout strategy. It covers both the immediate breakout entry and the breakout + pullback entry. It also includes the modifications that were tested and an unrestricted rule search. Every executed trade is drawn as a chart in a PDF.
@@ -17,35 +17,33 @@ This project is a Python backtest of Tori's trendline breakout strategy. It cove
 ---
 
 <!-- broker-costs:start (written by broker_costs/report.py) -->
-## Real broker costs: Exness Standard and FundingPips
+## Real broker costs: Exness Standard
 
-Every trade was recalculated with the costs of two brokers, Exness and FundingPips. **This section replaces the older cost assumptions.** The other tables in this README still use the costs written next to them.
+Every trade was recalculated with the real costs of Exness Standard. **This section replaces the older cost assumptions.** The other tables in this README still use the costs written next to them.
 
-| Market | Exness Standard (spread, no commission) | FundingPips commission | FundingPips spread | FundingPips total |
-|---|---|---|---|---|
-| GBPJPY | 2.2 pips (est.) | $10 per lot = 1.6 pips | 1.0 pips (est.) | 2.6 pips |
-| CHFJPY | 2.5 pips (est.) | $10 per lot = 1.6 pips | 1.0 pips (est.) | 2.6 pips |
-| GBPCHF | 2.5 pips (est.) | $10 per lot = 0.9 pips | 1.0 pips (est.) | 1.9 pips |
-| USDJPY | 1.1 pips (est.) | $10 per lot = 1.6 pips | 0.3 pips (est.) | 1.9 pips |
-| EURGBP | 1.2 pips (est.) | $10 per lot = 0.8 pips | 0.4 pips (est.) | 1.2 pips |
-| USDCAD | 1.6 pips (est.) | $10 per lot = 1.4 pips | 0.4 pips (est.) | 1.8 pips |
-| USDCHF | 1.3 pips (est.) | $10 per lot = 0.9 pips | 0.4 pips (est.) | 1.3 pips |
-| NZDUSD | 1.4 pips (est.) | $10 per lot = 1.0 pips | 0.5 pips (est.) | 1.5 pips |
-| Gold (XAUUSD) | $0.35 | $10 per lot = $0.10 | $0.15 (est.) | $0.25 |
-| EURUSD | 0.8 pips | $10 per lot = 1.0 pips | 0.2 pips (est.) | 1.2 pips |
-| AUDUSD | 1.2 pips (est.) | $10 per lot = 1.0 pips | 0.3 pips (est.) | 1.3 pips |
-| GBPUSD | 1.1 pips (est.) | $10 per lot = 1.0 pips | 0.4 pips (est.) | 1.4 pips |
+| Market | Exness Standard (spread, no commission) |
+|---|---|
+| GBPJPY | 2.2 pips (est.) |
+| CHFJPY | 2.5 pips (est.) |
+| GBPCHF | 2.5 pips (est.) |
+| USDJPY | 1.1 pips (est.) |
+| EURGBP | 1.2 pips (est.) |
+| USDCAD | 1.6 pips (est.) |
+| USDCHF | 1.3 pips (est.) |
+| NZDUSD | 1.4 pips (est.) |
+| Gold (XAUUSD) | $0.35 |
+| EURUSD | 0.8 pips |
+| AUDUSD | 1.2 pips (est.) |
+| GBPUSD | 1.1 pips (est.) |
 
-* **FundingPips:** 2 Step Flex with the swing and swap-free add-ons: $10 per lot for forex and metals, 0.04% for crypto, nothing for indices. It publishes no average spread, so the spreads are estimates.
 * **Exness Standard:** no commission. The gold figure is the top of the typical $0.20 – $0.35 range. Rows marked *est.* are estimates; compare them with the live spread in MT5.
-* **Not included:** slippage and Exness swap. The forex commission is converted at the exchange rate of each trade date; the table shows today's value.
+* **Not included:** slippage and Exness swap.
 
 ### Results with real broker costs (2005 – 30 Oct 2026, 1% risk, $5,000 start)
 
 | Broker costs | Total trades | Avg trades per week | Avg trades per month | Win percentage | Profit factor | Strategy score | CAGR | Max drawdown | End balance |
 |---|---|---|---|---|---|---|---|---|---|
 | **Exness Standard** | 1,680 | 1.48 | 6.4 | 51.4% | 1.15 | 🔴 59.0 | 5.0% | −20.6% | $14,380 |
-| **FundingPips** | 1,680 | 1.48 | 6.4 | 51.4% | 1.15 | 🔴 59.0 | 5.0% | −20.6% | $14,494 |
 
 Win percentage counts trades that made money after costs. Strategy score = win percentage × profit factor (target 100). Drawdown is on closed trades.
 
@@ -53,47 +51,30 @@ Win percentage counts trades that made money after costs. Strategy score = win p
 
 ![Profit or loss in every year](broker_costs/yearly.png)
 
-| Year | Trades | Win percentage | Profit factor | Exness: return | Exness: profit or loss | FundingPips: return | FundingPips: profit or loss | Strategy score (Exness) |
-|---|---|---|---|---|---|---|---|---|
-| 2005 | 88 | 48.9% | 0.75 | 🔴 −10.8% | −$540 | 🔴 −10.6% | −$529 | 🔴 36.9 |
-| 2006 | 77 | 50.6% | 1.12 | 🟢 +3.8% | +$168 | 🟢 +4.0% | +$179 | 🔴 56.6 |
-| 2007 | 110 | 59.1% | 1.58 | 🟢 +28.0% | +$1,297 | 🟢 +28.1% | +$1,308 | 🔴 93.2 |
-| 2008 | 98 | 61.2% | 1.86 | 🟢 +36.3% | +$2,153 | 🟢 +36.5% | +$2,175 | 🟢 113.7 |
-| 2009 | 69 | 44.9% | 0.69 | 🔴 −11.3% | −$910 | 🔴 −11.1% | −$906 | 🔴 31.1 |
-| 2010 | 75 | 56.0% | 1.44 | 🟢 +14.4% | +$1,035 | 🟢 +14.5% | +$1,051 | 🔴 80.5 |
-| 2011 | 76 | 55.3% | 1.48 | 🟢 +16.8% | +$1,375 | 🟢 +17.0% | +$1,405 | 🔴 81.7 |
-| 2012 | 51 | 45.1% | 0.97 | 🔴 −1.3% | −$126 | 🔴 −1.2% | −$113 | 🔴 43.6 |
-| 2013 | 72 | 48.6% | 0.99 | 🔴 −1.0% | −$96 | 🔴 −0.9% | −$85 | 🔴 48.0 |
-| 2014 | 76 | 46.1% | 1.06 | 🟢 +1.8% | +$164 | 🟢 +1.8% | +$170 | 🔴 48.8 |
-| 2015 | 73 | 49.3% | 0.97 | 🔴 −1.4% | −$133 | 🔴 −1.4% | −$135 | 🔴 48.0 |
-| 2016 | 67 | 46.3% | 0.98 | 🔴 −1.3% | −$124 | 🔴 −1.3% | −$125 | 🔴 45.4 |
-| 2017 | 66 | 43.9% | 0.89 | 🔴 −4.6% | −$427 | 🔴 −4.7% | −$446 | 🔴 39.0 |
-| 2018 | 63 | 60.3% | 1.68 | 🟢 +17.5% | +$1,545 | 🟢 +17.4% | +$1,559 | 🟢 101.6 |
-| 2019 | 75 | 46.7% | 0.91 | 🔴 −4.1% | −$425 | 🔴 −4.1% | −$429 | 🔴 42.4 |
-| 2020 | 66 | 50.0% | 0.97 | 🔴 −1.3% | −$125 | 🔴 −1.2% | −$124 | 🔴 48.6 |
-| 2021 | 78 | 56.4% | 1.60 | 🟢 +21.2% | +$2,089 | 🟢 +21.2% | +$2,113 | 🔴 90.1 |
-| 2022 | 103 | 54.4% | 1.37 | 🟢 +17.4% | +$2,070 | 🟢 +17.3% | +$2,089 | 🔴 74.2 |
-| 2023 | 78 | 44.9% | 0.84 | 🔴 −7.3% | −$1,026 | 🔴 −7.4% | −$1,055 | 🔴 37.6 |
-| 2024 | 82 | 53.7% | 1.39 | 🟢 +15.0% | +$1,940 | 🟢 +14.8% | +$1,944 | 🔴 74.4 |
-| 2025 | 66 | 51.5% | 1.02 | 🟢 +0.2% | +$27 | 🟢 +0.2% | +$29 | 🔴 52.5 |
-| 2026 (to 30 Oct) | 71 | 46.5% | 0.92 | 🔴 −3.7% | −$549 | 🔴 −3.9% | −$583 | 🔴 42.6 |
-
-### FundingPips 2 Step Flex: would it pass?
-
-Rules used: 10% profit in phase 1, 8% in phase 2, 4% daily loss (open trades included, day starts at 17:00 New York), 12% maximum loss, no time limit. One attempt was started every week from January 2018 to December 2024 and followed until it passed or failed.
-
-| Risk per trade | Passed | Failed | Still running at the end | Typical time to pass both phases | Fast (1 in 10) | Slow (9 in 10) |
+| Year | Trades | Win percentage | Profit factor | Exness: return | Exness: profit or loss | Strategy score |
 |---|---|---|---|---|---|---|
-| 0.25% | 0% | 0% | 100% | not reached | not reached | not reached |
-| 0.5% | 54% | 0% | 46% | 100 months | 44 months | not reached |
-| 0.75% | 64% | 4% | 33% | 71 months | 25 months | not reached |
-| 1% | 58% | 23% | 19% | 44 months | 16 months | not reached |
-| 1.5% | 20% | 80% | 0% | not reached | 12 months | not reached |
-| 2% | 5% | 95% | 0% | not reached | not reached | not reached |
-
-**Verdict:** No. At 1% risk 23% failed and it typically took about 44 months, and the profit factor is only about 1.15.
-
-The weekly attempts overlap and share the same few good and bad years, so these percentages are rough. They are not a promise.
+| 2005 | 88 | 48.9% | 0.75 | 🔴 −10.8% | −$540 | 🔴 36.9 |
+| 2006 | 77 | 50.6% | 1.12 | 🟢 +3.8% | +$168 | 🔴 56.6 |
+| 2007 | 110 | 59.1% | 1.58 | 🟢 +28.0% | +$1,297 | 🔴 93.2 |
+| 2008 | 98 | 61.2% | 1.86 | 🟢 +36.3% | +$2,153 | 🟢 113.7 |
+| 2009 | 69 | 44.9% | 0.69 | 🔴 −11.3% | −$910 | 🔴 31.1 |
+| 2010 | 75 | 56.0% | 1.44 | 🟢 +14.4% | +$1,035 | 🔴 80.5 |
+| 2011 | 76 | 55.3% | 1.48 | 🟢 +16.8% | +$1,375 | 🔴 81.7 |
+| 2012 | 51 | 45.1% | 0.97 | 🔴 −1.3% | −$126 | 🔴 43.6 |
+| 2013 | 72 | 48.6% | 0.99 | 🔴 −1.0% | −$96 | 🔴 48.0 |
+| 2014 | 76 | 46.1% | 1.06 | 🟢 +1.8% | +$164 | 🔴 48.8 |
+| 2015 | 73 | 49.3% | 0.97 | 🔴 −1.4% | −$133 | 🔴 48.0 |
+| 2016 | 67 | 46.3% | 0.98 | 🔴 −1.3% | −$124 | 🔴 45.4 |
+| 2017 | 66 | 43.9% | 0.89 | 🔴 −4.6% | −$427 | 🔴 39.0 |
+| 2018 | 63 | 60.3% | 1.68 | 🟢 +17.5% | +$1,545 | 🟢 101.6 |
+| 2019 | 75 | 46.7% | 0.91 | 🔴 −4.1% | −$425 | 🔴 42.4 |
+| 2020 | 66 | 50.0% | 0.97 | 🔴 −1.3% | −$125 | 🔴 48.6 |
+| 2021 | 78 | 56.4% | 1.60 | 🟢 +21.2% | +$2,089 | 🔴 90.1 |
+| 2022 | 103 | 54.4% | 1.37 | 🟢 +17.4% | +$2,070 | 🔴 74.2 |
+| 2023 | 78 | 44.9% | 0.84 | 🔴 −7.3% | −$1,026 | 🔴 37.6 |
+| 2024 | 82 | 53.7% | 1.39 | 🟢 +15.0% | +$1,940 | 🔴 74.4 |
+| 2025 | 66 | 51.5% | 1.02 | 🟢 +0.2% | +$27 | 🔴 52.5 |
+| 2026 (to 30 Oct) | 71 | 46.5% | 0.92 | 🔴 −3.7% | −$549 | 🔴 42.6 |
 
 ### Exness: how long to double the account?
 

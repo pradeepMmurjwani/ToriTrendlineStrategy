@@ -1,8 +1,8 @@
-"""Results after the real cost of two brokers: Exness Standard and FundingPips 2 Step Flex (swing + swap-free).
+"""Results after the real broker cost: Exness Standard.
 
   python broker_costs/report.py        (run it again after any script that rewrites README.md)
 
-Reads trades.csv (every trade with its result in R after each broker's cost), fundingpips_and_growth.csv and config.json
+Reads trades.csv (every trade with its result in R after the broker's cost), growth.csv and config.json
 in this folder. Writes yearly.csv and yearly.png, and replaces the marked blocks in the README.
 R = profit or loss divided by the amount risked. Drawdown uses closed trades.
 """
@@ -10,7 +10,7 @@ import json, os, re
 import numpy as np, pandas as pd, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__)); README = os.path.join(os.path.dirname(HERE), "README.md"); START = 5000.0
-BROKERS = (("exness_R", "Exness Standard"), ("fundingpips_R", "FundingPips"))
+BROKERS = (("exness_R", "Exness Standard"),)
 
 
 def account(t, col, c):
@@ -49,7 +49,7 @@ def build(c, t, ch, suffix=""):
 
 def chart(Y, c, suffix):
     END = pd.Timestamp(c["end"])
-    INK, MU, GR = "#2b2b2b", "#6b6b6b", "#e6e6e3"; f, ax = plt.subplots(2, 1, figsize=(13, 8.4), sharex=True); n = Y.year.nunique()
+    INK, MU, GR = "#2b2b2b", "#6b6b6b", "#e6e6e3"; f, ax = plt.subplots(len(BROKERS), 1, figsize=(13, 4.4 * len(BROKERS)), squeeze=False); ax = ax[:, 0]; n = Y.year.nunique()
     lo, hi = Y.return_pct.min(), Y.return_pct.max(); span = max(hi, 0) - min(lo, 0)
     for a, (k, name) in zip(ax, BROKERS):
         q = Y[Y.broker == name]; v = q.return_pct.to_numpy(); x = np.arange(n); bars = a.bar(x, v, width=.72, color=["#1baf7a" if z >= 0 else "#d03b3b" for z in v])
@@ -64,24 +64,18 @@ def results_block(c, S, Y, h, suffix=""):
     o = [f"{h} Results with real broker costs ({c['start'][:4]} – {c['last_data']} {END.year}, {c['risk_pct']:g}% risk, $5,000 start)", "", "| Broker costs | Total trades | Avg trades per week | Avg trades per month | Win percentage | Profit factor | Strategy score | CAGR | Max drawdown | End balance |", "|---|---|---|---|---|---|---|---|---|---|"]
     for k, n in BROKERS: s = S[k]; o.append(f"| **{n}** | {s['trades']:,} | {s['wk']:.2f} | {s['mo']:.1f} | {s['win']:.1f}% | {s['pf']:.2f} | {sc(s['score'])} | {neg(s['cagr'])} | {neg(s['dd'])} | {usd(s['end'])} |")
     o += ["", "Win percentage counts trades that made money after costs. Strategy score = win percentage × profit factor (target 100). Drawdown is on closed trades.", "", f"{h}# Profit or loss in every year", "", f"![Profit or loss in every year](broker_costs/yearly{suffix}.png)", "",
-          "| Year | Trades | Win percentage | Profit factor | Exness: return | Exness: profit or loss | FundingPips: return | FundingPips: profit or loss | Strategy score (Exness) |", "|---|---|---|---|---|---|---|---|---|"]
-    a, b = (Y[Y.broker == n].set_index("year") for _, n in BROKERS); m = lambda r: ("+" if r.end >= r.start else "−") + usd(abs(r.end - r.start))
+          "| Year | Trades | Win percentage | Profit factor | Exness: return | Exness: profit or loss | Strategy score |", "|---|---|---|---|---|---|---|"]
+    a = Y[Y.broker == BROKERS[0][1]].set_index("year"); m = lambda r: ("+" if r.end >= r.start else "−") + usd(abs(r.end - r.start))
     for y in a.index:
-        p, q = a.loc[y], b.loc[y]; lab = f"{y} (to {c['last_data']})" if y == END.year else y
-        o.append(f"| {lab} | {int(p.trades)} | " + ("– | – |" if not p.trades else f"{p.win:.1f}% | {'–' if p.pf != p.pf else f'{p.pf:.2f}'} |") + f" {'🟢' if p.return_pct > 0 else '🔴' if p.return_pct < 0 else '⚪'} {pct(p.return_pct)} | {m(p)} | {'🟢' if q.return_pct > 0 else '🔴' if q.return_pct < 0 else '⚪'} {pct(q.return_pct)} | {m(q)} | {sc(p.score)} |")
+        p = a.loc[y]; lab = f"{y} (to {c['last_data']})" if y == END.year else y
+        o.append(f"| {lab} | {int(p.trades)} | " + ("– | – |" if not p.trades else f"{p.win:.1f}% | {'–' if p.pf != p.pf else f'{p.pf:.2f}'} |") + f" {'🟢' if p.return_pct > 0 else '🔴' if p.return_pct < 0 else '⚪'} {pct(p.return_pct)} | {m(p)} | {sc(p.score)} |")
     return o
 
 
-def plan_block(c, ch, h):
-    o = [f"{h} FundingPips 2 Step Flex: would it pass?", "", "Rules used: 10% profit in phase 1, 8% in phase 2, 4% daily loss (open trades included, day starts at 17:00 New York), 12% maximum loss, no time limit. One attempt was started every week from January 2018 to December 2024 and followed until it passed or failed.", "",
-         "| Risk per trade | Passed | Failed | Still running at the end | Typical time to pass both phases | Fast (1 in 10) | Slow (9 in 10) |", "|---|---|---|---|---|---|---|"]
-    for r in ch[(ch.kind == "fp") & (ch.edge == "full")].itertuples(): o.append(f"| {r.risk:g}% | {r.passed:.0f}% | {r.failed:.0f}% | {r.running:.0f}% | {mon(r.med)} | {mon(r.fast)} | {mon(r.slow)} |")
-    half = ch[(ch.kind == "fp") & (ch.edge == "half")]
-    if len(half) and c["show_half_edge"]:
-        o += ["", "**If the strategy is only half as good live as in this backtest:**", "", "| Risk per trade | Passed | Failed | Still running | Typical time |", "|---|---|---|---|---|"] + [f"| {r.risk:g}% | {r.passed:.0f}% | {r.failed:.0f}% | {r.running:.0f}% | {mon(r.med)} |" for r in half.itertuples()]
-    o += ["", f"**Verdict:** {c['verdict']}", "", "The weekly attempts overlap and share the same few good and bad years, so these percentages are rough. They are not a promise.", "", f"{h} Exness: how long to double the account?", "", "Attempts started every week from January 2018 to December 2022, profits left in the account.", "",
+def growth_block(c, ch, h):
+    o = [f"{h} Exness: how long to double the account?", "", "Attempts started every week from January 2018 to December 2022, profits left in the account.", "",
           "| Risk per trade | Typical time to double | Fast (1 in 10) | Slow (9 in 10) |" + (" If only half as good live |" if c["show_half_edge"] else ""), "|---|---|---|---|" + ("---|" if c["show_half_edge"] else "")]
-    e = ch[ch.kind == "ex"]; hf = e[e.edge == "half"].set_index("risk")
+    e = ch; hf = e[e.edge == "half"].set_index("risk")
     for r in e[e.edge == "full"].itertuples(): o.append(f"| {r.risk:g}% | {mon(r.med)} | {mon(r.fast)} | {mon(r.slow)} |" + (f" {mon(hf.med.get(r.risk, np.inf))} |" if c["show_half_edge"] else ""))
     return o + ["", "**With a small balance such as $200, use the Exness Standard Cent account.** On a normal Standard account the smallest gold trade (0.01 lot) in the combo portfolio risked about $44 on a typical 2026 trade, which is 22% of $200."] if c["small_account_note"] else o
 
@@ -89,17 +83,19 @@ def plan_block(c, ch, h):
 def main():
     C = json.load(open(os.path.join(HERE, "config.json"))); txt = open(README, encoding="utf-8").read(); body = []; heads = []
     for c in C["accounts"]:
-        s = c["file_suffix"]; t = pd.read_csv(os.path.join(HERE, f"trades{s}.csv"), parse_dates=["entry_time", "exit_time"]); ch = pd.read_csv(os.path.join(HERE, f"fundingpips_and_growth{s}.csv")); S, Y = build(c, t, ch, s); many = len(C["accounts"]) > 1
+        s = c["file_suffix"]; t = pd.read_csv(os.path.join(HERE, f"trades{s}.csv"), parse_dates=["entry_time", "exit_time"]); ch = pd.read_csv(os.path.join(HERE, f"growth{s}.csv")); S, Y = build(c, t, ch, s); many = len(C["accounts"]) > 1
         h = "####" if many else "###"
         if many: body += [f"### {c['title']}", ""]
-        body += results_block(c, S, Y, h, s) + [""] + plan_block(c, ch, h) + [""]; e, f = S["exness_R"], S["fundingpips_R"]
-        heads.append(f"> | {c['title']} | {c['risk_pct']:g}% | {e['win']:.1f}% | {e['pf']:.2f} | {sc(e['score'])} | {neg(e['cagr'])} | {neg(e['dd'])} | {e['wk']:.2f} | {sc(f['score'])} |"); print(c["title"], {k: {a: round(float(b), 2) for a, b in v.items()} for k, v in S.items()})
-    top = ["> **With real broker costs (updated 24 Dec 2026).** Full tables, a profit or loss bar chart for every year, and the FundingPips test: [Real broker costs](#real-broker-costs-exness-standard-and-fundingpips).", ">", "> | Account | Risk per trade | Win % (Exness) | PF (Exness) | Score (Exness) | CAGR | Max drawdown | Trades per week | Score (FundingPips) |", "> |---|---|---|---|---|---|---|---|---|"] + heads + [">", f"> {C['verdict_short']}"]
-    cost = ["## Real broker costs: Exness Standard and FundingPips", "", C["intro"], "", "| Market | Exness Standard (spread, no commission) | FundingPips commission | FundingPips spread | FundingPips total |", "|---|---|---|---|---|"] + C["cost_rows"] + [""] + C["cost_notes"] + [""]
+        body += results_block(c, S, Y, h, s) + [""] + growth_block(c, ch, h) + [""]; e = S["exness_R"]
+        heads.append(f"> | {c['title']} | {c['risk_pct']:g}% | {e['win']:.1f}% | {e['pf']:.2f} | {sc(e['score'])} | {neg(e['cagr'])} | {neg(e['dd'])} | {e['wk']:.2f} |"); print(c["title"], {k: {a: round(float(b), 2) for a, b in v.items()} for k, v in S.items()})
+    top = ["> **With real broker costs (updated 1 Jan 2027).** Full tables and a profit or loss bar chart for every year: [Real broker costs](#real-broker-costs-exness-standard).", ">", "> | Account | Risk per trade | Win % (Exness) | PF (Exness) | Score (Exness) | CAGR | Max drawdown | Trades per week |", "> |---|---|---|---|---|---|---|---|"] + heads + [">", f"> {C['verdict_short']}"]
+    cost = ["## Real broker costs: Exness Standard", "", C["intro"], "", "| Market | Exness Standard (spread, no commission) |", "|---|---|"] + C["cost_rows"] + [""] + C["cost_notes"] + [""]
     blk = lambda n, x: f"<!-- {n}:start (written by broker_costs/report.py) -->\n" + "\n".join(x).rstrip() + f"\n<!-- {n}:end -->\n"
-    for n in ("broker-top", "broker-costs"): txt = re.sub(rf"<!-- {n}:start.*?<!-- {n}:end -->\n\n?", "", txt, flags=re.S)
-    i = txt.index("\n", txt.index("# ")) + 1; txt = txt[:i] + "\n" + blk("broker-top", top) + "\n" + txt[i:].lstrip("\n")
-    j = min(m.start() for m in (re.search(r"^## ", txt, re.M), re.search(r"^<details", txt, re.M)) if m); txt = txt[:j] + blk("broker-costs", cost + body) + "\n" + txt[j:]
+    for n, x in (("broker-top", top), ("broker-costs", cost + body)):   # replaced in place, or added when another script has rewritten the README
+        txt, k = re.subn(rf"<!-- {n}:start.*?<!-- {n}:end -->\n", lambda _: blk(n, x), txt, flags=re.S)
+        if not k:
+            i = txt.index("\n", txt.index("# ")) + 1 if n == "broker-top" else min(m.start() for m in (re.search(r"^## ", txt, re.M), re.search(r"^<details", txt, re.M)) if m)
+            txt = txt[:i] + ("\n" if n == "broker-top" else "") + blk(n, x) + "\n" + txt[i:].lstrip("\n")
     open(README, "w", encoding="utf-8").write(txt)
 
 
